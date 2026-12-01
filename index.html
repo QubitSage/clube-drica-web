@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')e.target.dataset.broken='1'},true);</script>
 <title>Clube Drica 3.0 - Adriana Silveira</title>
 <meta name="description" content="Transforme a sua alimentação cozinhando apenas 1 hora para até 15 dias. Cardápios, listas de compras e aulas em vídeo com a Dra. Adriana Silveira.">
 <link rel="icon" href="images/green-energy-150x150.png" sizes="32x32">
@@ -228,9 +228,20 @@ main,.hero,.footer{overflow-x:clip}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-gap);margin-top:48px;text-align:left}
 .tiles--4{grid-template-columns:repeat(4,1fr)}
 .tile{background:var(--white);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.tile__img{aspect-ratio:16/9;background:#EAF7C8}
+.tile__img{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EAF7C8}
 .tiles--4 .tile__img{aspect-ratio:1080/693}
 .tile__img img{width:100%;height:100%;object-fit:cover}
+.is-fallback img{display:none}
+.badge .badge__photo.is-fallback{background:var(--pink)}
+.img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:hidden}
+.img-fallback__title{position:relative;z-index:1;font:900 clamp(16px,1.8vw,24px)/1.12 var(--f-display);font-stretch:112%;text-transform:uppercase;color:var(--ink);max-width:24ch}
+.tiles--4 .img-fallback__title{font-size:clamp(13px,1.2vw,16px)}
+.tabpanel__photo.is-fallback{position:relative;border:1.5px solid rgba(255,255,255,.35)}
+.tabpanel__photo .img-fallback__title{color:var(--white);font-size:clamp(18px,2vw,26px)}
+.img-fallback__mark{position:absolute;width:48%;max-width:140px;height:auto;aspect-ratio:1;opacity:.22;pointer-events:none}
+.tile__img .img-fallback__mark{fill:var(--lime-deep);opacity:.45;right:-10%;bottom:-14%}
+.tabpanel__photo .img-fallback__mark{fill:var(--white);right:-8%;bottom:-12%}
+.badge__photo .img-fallback__mark{fill:var(--white);width:54%;max-width:none;opacity:.26}
 .tile__body{padding:22px 24px 26px}
 .tile__body h3{font:700 20px/1.2 var(--f-text);text-transform:uppercase}
 .tile__body p{margin-top:10px;font-size:15px;color:var(--ink-2)}
@@ -930,6 +941,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   // setas dos depoimentos
   var row=document.getElementById('badges');
   [].forEach.call(document.querySelectorAll('.arrows button'),function(b){b.addEventListener('click',function(){row.scrollBy({left:+b.dataset.dir*(row.clientWidth*.8),behavior:'smooth'})});});
+  // fallback para imagens externas que não carregam
+  function applyFallback(img){
+    var box=img.closest('.tile__img,.tabpanel__photo,.badge__photo');
+    if(!box||box.classList.contains('is-fallback'))return;
+    box.classList.add('is-fallback');
+    var wrap=document.createElement('div');
+    wrap.className='img-fallback';
+    wrap.setAttribute('aria-hidden','true');
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','img-fallback__mark');
+    svg.setAttribute('viewBox','0 0 100 100');
+    var use=document.createElementNS('http://www.w3.org/2000/svg','use');
+    use.setAttribute('href',box.classList.contains('badge__photo')?'#i-star':'#i-spark');
+    svg.appendChild(use);
+    wrap.appendChild(svg);
+    if(!box.classList.contains('badge__photo')){
+      var tile=box.closest('.tile');
+      var titulo=(tile&&tile.querySelector('h3')&&tile.querySelector('h3').textContent.trim())||img.alt||'';
+      if(titulo){
+        var span=document.createElement('span');
+        span.className='img-fallback__title';
+        span.textContent=titulo;
+        wrap.appendChild(span);
+      }
+    }
+    box.appendChild(wrap);
+  }
+  [].forEach.call(document.querySelectorAll('.tile__img img,.tabpanel__photo img,.badge__photo img'),function(img){
+    img.addEventListener('error',function(){applyFallback(img)});
+    if(img.dataset.broken==='1'||(img.complete&&img.naturalWidth===0&&img.currentSrc))applyFallback(img);
+  });
 })();
 
 // =================== VIDA (etapa 3) ===================
