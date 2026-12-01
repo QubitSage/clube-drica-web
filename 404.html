@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada - Clube Drica</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/green-energy-150x150.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/images/green-energy-300x300.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bagel-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Urbanist";src:url(/assets/fonts/urbanist-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Bagel Fat One";src:url(/assets/fonts/bagel-wordmark.woff2) format("woff2");font-display:swap}
+
+:root{
+  --blue:#3C6CF0; --pink:#F0548F; --coral:#FC5430; --lilac:#B490FC; --lime:#CAFA5F; --lime-deep:#A6D93B;
+  --paper:#FCFCFC; --grid:#DCE6FB; --ink:#111111; --ink-2:#3A3A3A; --ink-3:#6B6B6B; --white:#FFFFFF;
+  --f-display:"Archivo","Arial Black",sans-serif; --f-text:"Urbanist",system-ui,sans-serif; --f-mark:"Bagel Fat One","Arial Black",sans-serif;
+  --wrap:1280px; --side:32px; --r-card:28px;
+  --t-md:min(88px,8.4vw);
+  --dur-1:120ms; --dur-2:200ms; --dur-3:320ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+}
+@media (max-width:760px){:root{--side:16px;--r-card:22px}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;flex-direction:column;font-family:var(--f-text);font-weight:500;font-size:16px;line-height:1.5;color:var(--white);background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:64px 64px;background-position:center top;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--side));margin:0 auto;padding:0 var(--side)}
+
+a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+.top{padding-top:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+.mark{font-family:var(--f-mark);font-size:40px;line-height:1;letter-spacing:-.02em;text-decoration:none;color:var(--white)}
+
+.notfound{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 0 88px;text-align:center}
+.notfound__box{position:relative;max-width:860px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;font:600 13px/1 var(--f-text);text-transform:uppercase;letter-spacing:.02em}
+.headline{position:relative;display:inline-block;margin-top:28px}
+.display-md{font-family:var(--f-display);font-weight:900;font-stretch:112%;text-transform:uppercase;line-height:.94;letter-spacing:-.01em;font-size:var(--t-md)}
+.stk{position:absolute;pointer-events:none;height:auto;aspect-ratio:1}
+.stk--ast{width:72px;left:-68px;top:-22px}
+.stk--star{width:80px;right:-74px;top:-26px}
+.notfound__text{margin:24px auto 0;font-size:18px;line-height:1.5;color:rgba(255,255,255,.88);max-width:44ch}
+.btn-row{display:flex;align-items:center;justify-content:center;margin-top:40px}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 28px;border-radius:999px;background:var(--pink);color:var(--white);font:700 14px/1 var(--f-text);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;white-space:nowrap;transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-3) var(--ease-out)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--coral);transform:scaleY(0);transform-origin:bottom;transition:transform var(--dur-3) var(--ease-out)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 -4px rgba(17,17,17,.18)}
+.btn:hover::before{transform:scaleY(1)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:var(--dur-1)}
+.arrow{width:44px;height:14px;margin-left:8px;flex:none;transition:transform var(--dur-3) var(--spring)}
+.btn-row:hover .arrow{transform:translateX(10px)}
+
+@media (max-width:760px){
+  .nav{height:48px}
+  .mark{font-size:32px}
+  .notfound{padding:40px 0 64px}
+  .headline{margin-top:32px}
+  .stk--ast{width:34px;left:2px;top:-38px}
+  .stk--star{width:38px;right:2px;top:-40px}
+  .notfound__text{font-size:16px}
+  .arrow{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:120ms !important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 100 100"><path d="M50 0l6.3 24.7L75 7.4 67.4 31.6 92.9 25 75.6 44 100 50l-24.4 6L92.9 75l-25.5-6.6L75 92.6 56.3 75.3 50 100l-6.3-24.7L25 92.6l7.6-24.2L7.1 75 24.4 56 0 50l24.4-6L7.1 25l25.5 6.6L25 7.4l18.7 17.3z"/></symbol>
+    <symbol id="i-ast" viewBox="0 0 100 100"><g><rect x="38" y="0" width="24" height="100" rx="12"/><rect x="38" y="0" width="24" height="100" rx="12" transform="rotate(60 50 50)"/><rect x="38" y="0" width="24" height="100" rx="12" transform="rotate(-60 50 50)"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 48 14"><path d="M0 7h40M34 1l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="mark" href="/" aria-label="Clube Drica">Drica</a>
+    </nav>
+  </div>
+</header>
+
+<main class="notfound">
+  <div class="wrap">
+    <div class="notfound__box">
+      <span class="pill">Erro 404</span><br>
+      <div class="headline">
+        <svg class="stk stk--ast" fill="#CAFA5F" aria-hidden="true"><use href="#i-ast"/></svg>
+        <h1 class="display-md">Página não<br>encontrada</h1>
+        <svg class="stk stk--star" fill="#F0548F" aria-hidden="true"><use href="#i-star"/></svg>
+      </div>
+      <p class="notfound__text">O endereço que você tentou acessar não existe ou mudou de lugar.</p>
+      <div class="btn-row">
+        <a class="btn" href="/">Voltar para o início</a>
+        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
