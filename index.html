@@ -1018,7 +1018,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   // parallax leve na faixa de foto (só desktop, só transform)
   var img=document.querySelector('.hero__photo img'), box=img&&img.parentNode;
   if(img&&!reduce&&matchMedia('(pointer:fine)').matches){ var ticking=false;
-    addEventListener('scroll',function(){ if(ticking)return; ticking=true; requestAnimationFrame(function(){ var r=box.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight){ var k=(r.top+r.height/2-innerHeight/2)/innerHeight; img.style.transform='translateY('+(k*-6).toFixed(2)+'%) scale(1.12)'} ticking=false }) },{passive:true}); }
+    function updateParallax(){ var r=box.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight){ var k=(r.top+r.height/2-innerHeight/2)/innerHeight; img.style.transform='translateY('+(k*-6).toFixed(2)+'%) scale(1.12)'} ticking=false }
+    function onParallax(){ if(ticking)return; ticking=true; requestAnimationFrame(updateParallax) }
+    updateParallax();
+    addEventListener('scroll',onParallax,{passive:true});
+    addEventListener('resize',onParallax,{passive:true}); }
 })();
 </script>
 </body>
