@@ -206,7 +206,7 @@ main,.hero,.footer{overflow-x:clip}
 /* ---------- faixa azul de crachás ---------- */
 .band{padding:calc(var(--s-section) + var(--scallop)/2) 0}
 .band .center .lead{color:rgba(255,255,255,.86)}
-.badges{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none;margin-top:var(--s-block);padding:6px var(--side) 6px}
+.badges{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none;margin-top:calc(var(--s-block) - 10px);padding:16px var(--side) 12px}
 .badges::-webkit-scrollbar{display:none}
 .badge{flex:0 0 272px;scroll-snap-align:start;background:var(--white);border-radius:22px;padding:10px;color:var(--ink)}
 .badge__photo{position:relative;height:440px;border-radius:14px;overflow:hidden;background:var(--lime)}
