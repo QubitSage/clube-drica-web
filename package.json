@@ -1,0 +1,11 @@
+{
+  "name": "clube-drica-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test testes/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
