@@ -1,4 +1,17 @@
 (() => {
+  function getCarouselArrowState(scrollLeft, clientWidth, scrollWidth) {
+    const maxScroll = scrollWidth - clientWidth;
+    const prevDisabled = scrollLeft <= 2;
+    const nextDisabled = maxScroll <= 2 || scrollLeft >= maxScroll - 2;
+    return { prevDisabled, nextDisabled };
+  }
+
+  globalThis.ClubeDrica = Object.assign(globalThis.ClubeDrica || {}, {
+    getCarouselArrowState,
+  });
+
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
   const row = document.getElementById('badges');
   const arrows = Array.from(document.querySelectorAll('.arrows button'));
   if (!row || !arrows.length) return;
@@ -6,11 +19,13 @@
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function syncArrows() {
-    const maxScroll = row.scrollWidth - row.clientWidth;
-    const atStart = row.scrollLeft <= 2;
-    const atEnd = maxScroll <= 2 || row.scrollLeft >= maxScroll - 2;
+    const { prevDisabled, nextDisabled } = getCarouselArrowState(
+      row.scrollLeft,
+      row.clientWidth,
+      row.scrollWidth
+    );
     arrows.forEach((button) => {
-      button.disabled = Number(button.dataset.dir) < 0 ? atStart : atEnd;
+      button.disabled = Number(button.dataset.dir) < 0 ? prevDisabled : nextDisabled;
     });
   }
 

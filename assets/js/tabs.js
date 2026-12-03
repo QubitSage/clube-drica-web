@@ -1,4 +1,19 @@
 (() => {
+  function getNextTabIndex(key, currentIndex, total) {
+    if (total <= 0) return -1;
+    if (key === 'ArrowRight') return (currentIndex + 1) % total;
+    if (key === 'ArrowLeft') return (currentIndex - 1 + total) % total;
+    if (key === 'Home') return 0;
+    if (key === 'End') return total - 1;
+    return -1;
+  }
+
+  globalThis.ClubeDrica = Object.assign(globalThis.ClubeDrica || {}, {
+    getNextTabIndex,
+  });
+
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   if (!tabs.length) return;
 
@@ -52,11 +67,7 @@
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', (event) => {
-      let nextIndex = -1;
-      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') nextIndex = 0;
-      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      const nextIndex = getNextTabIndex(event.key, index, tabs.length);
       if (nextIndex >= 0) {
         event.preventDefault();
         selectTab(tabs[nextIndex], true);

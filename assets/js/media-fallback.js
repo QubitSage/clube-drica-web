@@ -1,4 +1,19 @@
 (() => {
+  const BADGE_FALLBACK_SRC = 'images/fallback-print.svg';
+
+  function resolveFallbackTitle(headingText, imgAlt) {
+    const trimmedHeading = typeof headingText === 'string' ? headingText.trim() : '';
+    if (trimmedHeading) return trimmedHeading;
+    return typeof imgAlt === 'string' ? imgAlt.trim() : '';
+  }
+
+  globalThis.ClubeDrica = Object.assign(globalThis.ClubeDrica || {}, {
+    BADGE_FALLBACK_SRC,
+    resolveFallbackTitle,
+  });
+
+  if (typeof document === 'undefined') return;
+
   const images = document.querySelectorAll('.tile__img img, .tabpanel__photo img, .badge__photo img');
   if (!images.length) return;
 
@@ -13,7 +28,7 @@
     if (box.classList.contains('badge__photo')) {
       const fallbackImg = document.createElement('img');
       fallbackImg.className = 'img-fallback__img';
-      fallbackImg.src = 'images/fallback-print.svg';
+      fallbackImg.src = BADGE_FALLBACK_SRC;
       fallbackImg.width = 473;
       fallbackImg.height = 1024;
       fallbackImg.alt = '';
@@ -37,7 +52,7 @@
 
     const tile = box.closest('.tile');
     const heading = tile && tile.querySelector('h3');
-    const title = (heading && heading.textContent.trim()) || img.alt || '';
+    const title = resolveFallbackTitle(heading && heading.textContent, img.alt);
     if (title) {
       const span = document.createElement('span');
       span.className = 'img-fallback__title';

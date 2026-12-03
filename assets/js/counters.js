@@ -1,4 +1,22 @@
 (() => {
+  function formatCounterValue(target, value) {
+    return target >= 10000
+      ? Math.round(value).toLocaleString('pt-BR')
+      : String(Math.round(value));
+  }
+
+  function computeCounterProgress(now, start, duration) {
+    if (duration <= 0) return 1;
+    return Math.max(0, Math.min(1, (now - start) / duration));
+  }
+
+  globalThis.ClubeDrica = Object.assign(globalThis.ClubeDrica || {}, {
+    formatCounterValue,
+    computeCounterProgress,
+  });
+
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
   const nodes = Array.from(document.querySelectorAll('[data-count]'));
   if (!nodes.length) return;
 
@@ -6,12 +24,6 @@
   if (reduce || !('IntersectionObserver' in window)) return;
 
   const duration = 1100;
-
-  function formatValue(target, value) {
-    return target >= 10000
-      ? Math.round(value).toLocaleString('pt-BR')
-      : String(Math.round(value));
-  }
 
   function animateCounter(node) {
     if (node.dataset.done) return;
@@ -25,13 +37,13 @@
     const start = performance.now();
 
     function step(now) {
-      const progress = Math.max(0, Math.min(1, (now - start) / duration));
+      const progress = computeCounterProgress(now, start, duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      node.textContent = formatValue(target, target * eased);
+      node.textContent = formatCounterValue(target, target * eased);
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
-        node.textContent = formatValue(target, target);
+        node.textContent = formatCounterValue(target, target);
         node.style.minWidth = '';
       }
     }
