@@ -452,6 +452,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .js .cards .card.rv{transform:translateY(60px) rotate(0)}
 .js .cards .card.rv.in:nth-child(odd){transform:rotate(-2.5deg)}
 .js .cards .card.rv.in:nth-child(even){transform:rotate(2deg) translateY(14px)}
+@media (max-width:760px){
+  .js .cards .card.rv.in:nth-child(odd){transform:rotate(-1.5deg)}
+  .js .cards .card.rv.in:nth-child(even){transform:rotate(1.5deg)}
+}
 .js .cards .card.rv{transition:opacity var(--dur-3) var(--ease-out),transform 700ms var(--spring);transition-delay:calc(var(--i,0)*80ms)}
 /* pílulas caem no monte */
 .js .pile li.rv{opacity:0;transform:translateY(-90px) rotate(0)}
@@ -501,6 +505,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   .js .scribble path,.js .manifesto__wave path,.js .footer__mark svg path{stroke-dashoffset:0 !important}
   .js .hand{background-size:100% .28em}
   .hero__photo img{transform:none !important}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:760px){
+  .js .cards .card.rv:nth-child(odd){transform:rotate(-1.5deg) !important}
+  .js .cards .card.rv:nth-child(even){transform:rotate(1.5deg) !important}
 }
 </style>
 </head>
