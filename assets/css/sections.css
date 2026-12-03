@@ -1,0 +1,116 @@
+/* header + hero */
+.hero{position:relative;padding-top:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px}
+.mark{font-family:var(--f-mark);font-size:40px;line-height:1;letter-spacing:-.02em;text-decoration:none;color:var(--white)}
+.nav ul{display:flex;list-style:none}
+.nav li a{display:inline-flex;align-items:center;height:32px;padding:0 18px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;font:600 13px/1 var(--f-text);text-decoration:none;margin-left:-1.5px}
+.nav .btn{height:40px;padding:0 20px;font-size:13px}
+.hero__body{position:relative;text-align:center;padding:72px 0 104px}
+.hero__badge{display:inline-flex;margin-bottom:32px}
+.hero h1{position:relative;z-index:1}
+.o-star{display:inline-block;width:.74em;height:.74em;vertical-align:-.02em;margin:0 .01em}
+.hero__sub{margin:28px auto 0;max-width:900px}
+.hero__cta{margin-top:40px}
+.hero__checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
+.hero__photo{height:560px;margin-top:-1px}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.h1-line{position:relative;display:inline-block}
+.h1-bolt{position:absolute;width:.46em;height:.76em;left:1.02em;top:.52em;transform:rotate(-6deg)}
+.h1-flower{position:absolute;width:.78em;height:.78em;left:-1.12em;top:.08em}
+.h1-ast{position:absolute;width:.82em;height:.82em;right:-1.14em;top:.02em;transform:rotate(14deg)}
+
+/* manifesto lima */
+.manifesto{position:relative;overflow:hidden;text-align:center}
+.manifesto .statement{max-width:900px;margin:0 auto}
+.manifesto__mid{position:relative;margin:56px 0}
+.manifesto__wave{position:absolute;left:0;top:50%;width:100%;height:240px;transform:translateY(-50%)}
+.arch{position:relative;width:400px;height:420px;margin:0 auto;border-radius:200px 200px 0 0;overflow:hidden}
+.arch img{position:absolute;top:-1%;right:-2%;height:166%;width:auto;max-width:none}
+.manifesto__note{max-width:640px;margin:28px auto 0;font-size:18px;color:var(--ink-2)}
+
+/* frase de benefícios */
+.good .statement{max-width:1000px;margin:0 auto;color:var(--blue)}
+.good .lead{margin-top:28px}
+
+/* faixa azul de crachás */
+.band{padding:calc(var(--s-section) + var(--scallop)/2) 0}
+.band .center .lead{color:rgba(255,255,255,.86)}
+
+/* painel lima (vantagens e bônus) */
+.world{border-radius:var(--r-card);padding:72px 56px 56px;text-align:center}
+.world .display{color:var(--ink)}
+.world .headline .stk--ast{left:auto;right:-30px;top:auto;bottom:-10px}
+.world .lead{margin:28px auto 0;color:var(--ink-2)}
+
+/* rodapé */
+.footer{padding-top:calc(var(--scallop)/2 + 72px);overflow:hidden}
+.footer__top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.footer__top h2{font:900 30px/1 var(--f-display);font-stretch:112%;text-transform:uppercase}
+.footer__top p{margin:14px 0 22px;font-size:15px;max-width:36ch;color:rgba(255,255,255,.88)}
+.footer__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.footer__cols h3{display:inline-flex;height:28px;align-items:center;padding:0 16px;border-radius:999px;background:var(--white);color:var(--ink);font:700 12px/1 var(--f-text);text-transform:uppercase;margin-bottom:14px}
+.footer__cols ul{list-style:none;display:grid;gap:8px}
+.footer__cols a{font:600 13px/1.3 var(--f-text);text-transform:uppercase;text-decoration:none;word-break:break-word}
+.footer__mark{position:relative;text-align:center;margin-top:48px}
+.footer__mark span{display:block;font-family:var(--f-mark);font-size:min(440px,36vw);line-height:.78;letter-spacing:-.03em}
+.footer__mark svg{position:absolute;width:30%;left:36%;top:-6%}
+.footer__copy{padding:28px 0 32px;text-align:center;font:600 11px/1.4 var(--f-text);text-transform:uppercase}
+
+/* responsivo */
+@media (max-width:1100px){
+  .cards{flex-wrap:wrap;gap:var(--s-gap)}
+  .card+.card{margin-left:0}
+  .card{flex:0 1 calc(50% - var(--s-gap)/2);min-height:340px}
+  .cards--5 .card{flex-basis:calc(50% - var(--s-gap)/2)}
+  .tiles--4{grid-template-columns:repeat(2,1fr)}
+  .nav ul{display:none}
+}
+@media (max-width:760px){
+  .nav{height:48px}
+  .mark{font-size:32px}
+  .nav .btn{height:36px;padding:0 14px;font-size:12px}
+  .hero__body{padding:48px 0 72px}
+  .hero__badge{margin-bottom:24px}
+  .hero__sub{margin-top:20px}
+  .hero__cta{margin-top:28px}
+  .hero__cta .btn{padding:0 22px;font-size:13px}
+  .hero__cta .arrow{display:none}
+  .hero__checks .pill{font-size:11px;height:28px}
+  .hero__photo{height:300px}
+  .hero h1{line-height:1}
+  .section .display br,.band .display-md br,.section .display-md br{display:none}
+  .pile li{height:auto;min-height:44px;padding:10px 20px;font-size:14px;margin:0 -2px;white-space:normal;text-align:center;line-height:1.15;max-width:100%}
+  .plan__head .plan__price{font-size:clamp(26px,7.4vw,44px);white-space:nowrap}
+  .plan__head .plan__stat{font-size:clamp(28px,9vw,56px)}
+  .arch{width:260px;height:280px}
+  .manifesto__mid{margin:40px 0}
+  .manifesto__wave{height:140px}
+  .headline{margin-top:14px}
+  .headline .stk--ast,.world .headline .stk--ast{width:34px;left:2px;right:auto;top:-40px;bottom:auto}
+  .headline .stk--star{width:38px;right:2px;top:-42px}
+  .cards{flex-direction:column;align-items:center;padding:0}
+  .card,.cards--5 .card{flex:none;width:100%;max-width:360px;min-height:0}
+  .card p{margin-top:56px}
+  .card:nth-child(odd){transform:rotate(-1.5deg)}
+  .card:nth-child(even){transform:rotate(1.5deg)}
+  .panel{grid-template-columns:1fr;padding:32px 22px 22px;gap:28px}
+  .panel__text{margin-top:28px}
+  .tabs{padding:6px 12px 0}
+  .tab{height:46px;padding:0 16px;font-size:13px;border-radius:14px 14px 0 0}
+  .tab[aria-selected="true"]{height:52px;margin-top:-6px}
+  .tabpanel{grid-template-columns:1fr;padding:32px 22px;gap:24px;min-height:0}
+  .tabpanel li{font-size:12px;min-height:30px;padding:5px 12px}
+  .tabpanel--list li{font-size:13px;min-height:34px;padding:6px 14px}
+  .tabpanel__photo{min-height:200px;aspect-ratio:16/10}
+  .badge{flex-basis:232px}
+  .badge__photo{height:380px}
+  .quotes{grid-template-columns:1fr}
+  .world{padding:48px 20px 20px;border-radius:var(--r-card)}
+  .tiles,.tiles--4{grid-template-columns:1fr}
+  .plans,.plans--one{grid-template-columns:1fr}
+  .plan__head{padding:40px 18px 26px}
+  .plan__rows{padding:16px 4px}
+  .faq summary{font-size:14px;padding:12px 18px}
+  .footer__top{grid-template-columns:1fr}
+  .footer__cols{grid-template-columns:1fr 1fr}
+}
