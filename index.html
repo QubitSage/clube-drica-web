@@ -206,7 +206,7 @@ main,.hero,.footer{overflow-x:clip}
 /* ---------- faixa azul de crachás ---------- */
 .band{padding:calc(var(--s-section) + var(--scallop)/2) 0}
 .band .center .lead{color:rgba(255,255,255,.86)}
-.badges{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:var(--s-block);padding:6px var(--side) 6px}
+.badges{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none;margin-top:var(--s-block);padding:6px var(--side) 6px}
 .badges::-webkit-scrollbar{display:none}
 .badge{flex:0 0 272px;scroll-snap-align:start;background:var(--white);border-radius:22px;padding:10px;color:var(--ink)}
 .badge__photo{position:relative;height:440px;border-radius:14px;overflow:hidden;background:var(--lime)}
@@ -429,9 +429,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .faq details::details-content{block-size:0;overflow:hidden;transition:block-size var(--dur-3) var(--ease-out),content-visibility var(--dur-3) allow-discrete}
 .faq details[open]::details-content{block-size:auto}
 .faq{interpolate-size:allow-keywords}
-.arrows button{transition:transform var(--dur-3) var(--spring),background-color var(--dur-2)}
-.arrows button:hover{background:rgba(255,255,255,.14)}
-.arrows button:active{transform:scale(.9)}
+.arrows button{transition:transform var(--dur-3) var(--spring),background-color var(--dur-2),opacity var(--dur-2)}
+.arrows button:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.arrows button:active:not(:disabled){transform:scale(.9)}
+.arrows button:disabled{opacity:.32;cursor:default}
 
 /* letreiro corre (pausa no hover) */
 .marquee span{animation:marquee 28s linear infinite}
@@ -950,7 +951,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   paint(document.getElementById('p1'));
   // setas dos depoimentos
   var row=document.getElementById('badges');
-  [].forEach.call(document.querySelectorAll('.arrows button'),function(b){b.addEventListener('click',function(){row.scrollBy({left:+b.dataset.dir*(row.clientWidth*.8),behavior:'smooth'})});});
+  var arrows=[].slice.call(document.querySelectorAll('.arrows button'));
+  function syncArrows(){
+    if(!row)return;
+    var max=row.scrollWidth-row.clientWidth;
+    var atStart=row.scrollLeft<=2;
+    var atEnd=max<=2||row.scrollLeft>=max-2;
+    arrows.forEach(function(b){b.disabled=+b.dataset.dir<0?atStart:atEnd;});
+  }
+  arrows.forEach(function(b){b.addEventListener('click',function(){if(b.disabled||!row)return;var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;row.scrollBy({left:+b.dataset.dir*(row.clientWidth*.8),behavior:reduce?'auto':'smooth'});});});
+  if(row){row.addEventListener('scroll',syncArrows,{passive:true});addEventListener('resize',syncArrows,{passive:true});syncArrows();}
   // fallback para imagens externas que não carregam
   function applyFallback(img){
     var box=img.closest('.tile__img,.tabpanel__photo,.badge__photo');
