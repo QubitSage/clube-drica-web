@@ -1,0 +1,47 @@
+(() => {
+  const images = document.querySelectorAll('.tile__img img, .tabpanel__photo img, .badge__photo img');
+  if (!images.length) return;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function applyFallback(img) {
+    const box = img.closest('.tile__img, .tabpanel__photo, .badge__photo');
+    if (!box || box.classList.contains('is-fallback')) return;
+
+    box.classList.add('is-fallback');
+
+    const wrap = document.createElement('div');
+    wrap.className = 'img-fallback';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'img-fallback__mark');
+    svg.setAttribute('viewBox', '0 0 100 100');
+
+    const use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', box.classList.contains('badge__photo') ? '#i-star' : '#i-spark');
+    svg.appendChild(use);
+    wrap.appendChild(svg);
+
+    if (!box.classList.contains('badge__photo')) {
+      const tile = box.closest('.tile');
+      const heading = tile && tile.querySelector('h3');
+      const title = (heading && heading.textContent.trim()) || img.alt || '';
+      if (title) {
+        const span = document.createElement('span');
+        span.className = 'img-fallback__title';
+        span.textContent = title;
+        wrap.appendChild(span);
+      }
+    }
+
+    box.appendChild(wrap);
+  }
+
+  images.forEach((img) => {
+    img.addEventListener('error', () => applyFallback(img));
+    if (img.dataset.broken === '1' || (img.complete && img.naturalWidth === 0 && img.currentSrc)) {
+      applyFallback(img);
+    }
+  });
+})();
