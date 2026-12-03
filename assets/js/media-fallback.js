@@ -10,6 +10,18 @@
 
     box.classList.add('is-fallback');
 
+    if (box.classList.contains('badge__photo')) {
+      const fallbackImg = document.createElement('img');
+      fallbackImg.className = 'img-fallback__img';
+      fallbackImg.src = 'images/fallback-print.svg';
+      fallbackImg.width = 473;
+      fallbackImg.height = 1024;
+      fallbackImg.alt = '';
+      fallbackImg.setAttribute('aria-hidden', 'true');
+      box.appendChild(fallbackImg);
+      return;
+    }
+
     const wrap = document.createElement('div');
     wrap.className = 'img-fallback';
     wrap.setAttribute('aria-hidden', 'true');
@@ -19,20 +31,18 @@
     svg.setAttribute('viewBox', '0 0 100 100');
 
     const use = document.createElementNS(SVG_NS, 'use');
-    use.setAttribute('href', box.classList.contains('badge__photo') ? '#i-star' : '#i-spark');
+    use.setAttribute('href', '#i-spark');
     svg.appendChild(use);
     wrap.appendChild(svg);
 
-    if (!box.classList.contains('badge__photo')) {
-      const tile = box.closest('.tile');
-      const heading = tile && tile.querySelector('h3');
-      const title = (heading && heading.textContent.trim()) || img.alt || '';
-      if (title) {
-        const span = document.createElement('span');
-        span.className = 'img-fallback__title';
-        span.textContent = title;
-        wrap.appendChild(span);
-      }
+    const tile = box.closest('.tile');
+    const heading = tile && tile.querySelector('h3');
+    const title = (heading && heading.textContent.trim()) || img.alt || '';
+    if (title) {
+      const span = document.createElement('span');
+      span.className = 'img-fallback__title';
+      span.textContent = title;
+      wrap.appendChild(span);
     }
 
     box.appendChild(wrap);
