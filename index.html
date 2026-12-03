@@ -193,6 +193,11 @@ main,.hero,.footer{overflow-x:clip}
 .tab:nth-child(5n+5){background:var(--coral);color:var(--white)}
 .tabpanels{margin-top:-1px}
 .tabpanel{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:56px;border-radius:var(--r-card);color:var(--white);min-height:440px}
+.tabpanel[data-c="0"]{background:var(--pink)}
+.tabpanel[data-c="1"]{background:var(--lilac)}
+.tabpanel[data-c="2"]{background:var(--lime);color:var(--ink)}
+.tabpanel[data-c="3"]{background:var(--blue)}
+.tabpanel[data-c="4"]{background:var(--coral)}
 .tabpanel[hidden]{display:none}
 .tabpanel h3{margin-bottom:24px}
 .tabpanel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
@@ -944,9 +949,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <script>
 // abas de cardápio
 (function(){
-  var colors=['var(--pink)','var(--lilac)','var(--lime)','var(--blue)','var(--coral)'];
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function paint(p){var c=+p.dataset.c;p.style.background=colors[c];p.style.color=c===2?'var(--ink)':'var(--white)';}
   function animatePanel(p){
     p.classList.remove('is-in');
     void p.offsetWidth;
@@ -955,7 +958,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   }
   function select(t,focus){
     var activePanel=null;
-    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(on){paint(p);activePanel=p;}});
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(on){activePanel=p;}});
     if(activePanel)animatePanel(activePanel);
     var bar=t.parentNode;
     if(bar&&bar.scrollWidth>bar.clientWidth){
@@ -977,7 +980,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
       if(next>=0){e.preventDefault();select(tabs[next],true);}
     });
   });
-  paint(document.getElementById('p1'));
   // setas dos depoimentos
   var row=document.getElementById('badges');
   var arrows=[].slice.call(document.querySelectorAll('.arrows button'));
