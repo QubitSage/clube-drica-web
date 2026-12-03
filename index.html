@@ -379,11 +379,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 /* botões: preenchimento que varre, sobe 2px, aperta no toque */
 .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-3) var(--ease-out),color var(--dur-2)}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(102%);transition:transform var(--dur-3) var(--ease-out)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scaleY(0);transform-origin:bottom;transition:transform var(--dur-3) var(--ease-out)}
 .btn--pink::before{background:var(--coral)}
 .btn--white::before{background:var(--lime)}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 -4px rgba(17,17,17,.18)}
-.btn:hover::before{transform:translateY(0)}
+.btn:hover::before{transform:scaleY(1)}
 .btn:active{transform:translateY(0) scale(.97);transition-duration:var(--dur-1)}
 .arrow{transition:transform var(--dur-3) var(--spring)}
 .btn-row:hover .arrow{transform:translateX(10px)}
